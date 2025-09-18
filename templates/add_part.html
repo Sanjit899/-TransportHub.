@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Add Part{% endblock %}
+{% block content %}
+<h3>Sell a part</h3>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3"><label>Title</label><input class="form-control" name="title" required></div>
+  <div class="mb-3"><label>Price</label><input class="form-control" name="price"></div>
+  <div class="mb-3"><label>Description</label><textarea class="form-control" name="description"></textarea></div>
+  <div class="mb-3"><label>Image</label><input class="form-control" type="file" name="image"></div>
+  <button class="btn btn-success" type="submit">Publish Part</button>
+</form>
+{% endblock %}

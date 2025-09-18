@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Parts & Accessories{% endblock %}
+{% block content %}
+<h3>Parts & Accessories</h3>
+<div class="mb-3"><a class="btn btn-primary" href="{{ url_for('add_part') }}">Sell a part</a></div>
+<div class="row">
+{% for p in parts %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <img src="{{ url_for('static', filename='images/' + (p.image if p.image else 'part-placeholder.svg')) }}" class="card-img-top" style="height:160px;object-fit:cover;">
+      <div class="card-body">
+        <h5>{{ p.title }}</h5>
+        <p>{{ p.price }}</p>
+        <a href="{{ url_for('part_detail', pid=p._id|string) }}" class="btn btn-outline-primary">View</a>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

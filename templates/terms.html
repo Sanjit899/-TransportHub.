@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Terms & Conditions{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Terms & Conditions</h2>
+    <p class="text-muted">Please read these terms and conditions carefully before using our services.</p>
+
+    <h4>1. Acceptance of Terms</h4>
+    <p>By accessing or using this website, you agree to be bound by these Terms & Conditions and our Privacy Policy.</p>
+
+    <h4>2. Use of Services</h4>
+    <p>You agree to use our services only for lawful purposes. Any misuse, fraudulent activity, or violation may result in suspension of your account.</p>
+
+    <h4>3. Orders & Payments</h4>
+    <p>All payments must be completed securely through our platform. Orders placed are subject to availability and confirmation.</p>
+
+    <h4>4. Returns & Refunds</h4>
+    <p>Refunds and returns will be processed as per our Refund Policy. Please review it carefully before making a purchase.</p>
+
+    <h4>5. Limitation of Liability</h4>
+    <p>We are not responsible for damages or losses resulting from the use or inability to use our services, except as required by applicable law.</p>
+
+    <h4>6. Changes to Terms</h4>
+    <p>We may update these Terms & Conditions from time to time. Continued use of our services after changes indicates your acceptance.</p>
+
+    <h4>7. Contact Us</h4>
+    <p>If you have any questions about these Terms & Conditions, please <a href="{{ url_for('contact') }}">contact us</a>.</p>
+
+    <hr>
+    <p class="text-muted small">Last updated: {{ now.strftime("%d %B %Y") if now else "2025" }}</p>
+</div>
+{% endblock %}

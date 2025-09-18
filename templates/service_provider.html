@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Service Provider{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    {% if provider %}
+        <h3>Provider Info: {{ provider.title }}</h3>
+        <p>{{ provider.description }}</p>
+        {% if provider.contact %}
+            <p><strong>Contact:</strong> {{ provider.contact }}</p>
+        {% endif %}
+        <a href="{{ url_for('services') }}" class="btn btn-secondary">Back to Services</a>
+    {% else %}
+        <p>Provider information not found.</p>
+        <a href="{{ url_for('services') }}" class="btn btn-secondary">Back to Services</a>
+    {% endif %}
+</div>
+{% endblock %}

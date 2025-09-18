@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ part.title }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <img src="{{ url_for('static', filename='images/' + (part.image if part.image else 'part-placeholder.svg')) }}" class="img-fluid mb-3">
+    <h3>{{ part.title }}</h3>
+    <p><strong>Price:</strong> {{ part.price }}</p>
+    <p>{{ part.description }}</p>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Seller</h5>
+      <p>{{ seller.name if seller else 'Vendor' }}</p>
+      <form method="post" action="{{ url_for('add_to_cart', pid=part._id|string) }}">
+        <button class="btn btn-primary">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

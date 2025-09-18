@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Bookings</h2>
+
+    <!-- Filter by Status -->
+    <div class="mb-3">
+        <label for="statusFilter">Filter by Status:</label>
+        <select id="statusFilter" class="form-select" onchange="filterBookings()">
+            <option value="">All</option>
+            <option value="booked">Booked</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+    </div>
+
+    <!-- Bookings Table -->
+    <table class="table table-bordered" id="bookingsTable">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr class="booking-row {% if booking.status == 'completed' %}table-success{% elif booking.status == 'cancelled' %}table-danger{% endif %}">
+                <td>{{ booking._id }}</td>
+                <td>{{ booking.service_name }}</td>
+                <td>{{ booking.date }}</td>
+                <td>{{ booking.notes }}</td>
+                <td>{{ booking.status }}</td>
+                <td>{{ booking.created_at }}</td>
+                <td>
+                    {% if booking.status == 'booked' %}
+                    <a href="{{ url_for('cancel_booking', booking_id=booking._id) }}" class="btn btn-danger btn-sm">Cancel</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination" id="pagination"></ul>
+    </nav>
+</div>
+
+<script>
+const rowsPerPage = 5;
+const table = document.getElementById('bookingsTable').getElementsByTagName('tbody')[0];
+const rows = Array.from(table.getElementsByTagName('tr'));
+let currentPage = 1;
+
+function showPage(page) {
+    currentPage = page;
+    const start = (page - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    rows.forEach((row, idx) => row.style.display = (idx >= start && idx < end) ? '' : 'none');
+    renderPagination();
+}
+
+function renderPagination() {
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+    const pagination = document.getElementById('pagination');
+    pagination.innerHTML = '';
+    for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.className = 'page-item' + (i === currentPage ? ' active' : '');
+        li.innerHTML = `<a class="page-link" href="javascript:void(0);" onclick="showPage(${i})">${i}</a>`;
+        pagination.appendChild(li);
+    }
+}
+
+function filterBookings() {
+    const filter = document.getElementById('statusFilter').value;
+    rows.forEach(row => {
+        if(!filter || row.querySelector('td:nth-child(5)').innerText === filter) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    showPage(1);
+}
+
+showPage(1);
+</script>
+
+<style>
+.table-success { background-color: #d4edda !important; }
+.table-danger { background-color: #f8d7da !important; }
+</style>
+{% endblock %}

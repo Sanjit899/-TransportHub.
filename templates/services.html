@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<h3>Transport Services</h3>
+<div class="row">
+{% for s in services %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>{{ s.title }}</h5>
+        <p>{{ s.short }}</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('book_service', sid=s._id|string) }}">Book</a>
+<a class="btn btn-link" href="{{ url_for('service_provider', pid=s._id|string) }}">Provider</a>
+
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

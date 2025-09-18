@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Checkout</h2>
+
+    {% set cart = session.get('cart', {}) %}
+    {% if not cart %}
+        <p>Your cart is empty. <a href="{{ url_for('cart') }}">Go back to cart</a></p>
+        <h4>Total Amount: $0.00</h4>
+        <button class="btn btn-success" disabled>Place Order</button>
+    {% else %}
+        <form method="post" action="{{ url_for('checkout') }}">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Part</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set grand_total = 0.0 %}
+                    {% for pid, item in cart.items() %}
+                        {% set price = item['price']|float %}
+                        {% set quantity = item['quantity']|int %}
+                        {% set total = price * quantity %}
+                        {% set grand_total = grand_total + total %}
+                        <tr>
+                            <td>{{ item['title'] }}</td>
+                            <td>${{ '%.2f'|format(price) }}</td>
+                            <td>{{ quantity }}</td>
+                            <td>${{ '%.2f'|format(total) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h4>Total Amount: $<span id="grandTotal">{{ '%.2f'|format(grand_total) }}</span></h4>
+
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-success">Place Order</button>
+                <a href="{{ url_for('cart') }}" class="btn btn-secondary">Back to Cart</a>
+            </div>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

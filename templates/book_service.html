@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Book Service{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h3>Book Service: {{ service.title }}</h3>
+    <p>{{ service.description }}</p>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="date" class="form-label">Select Date</label>
+            <input type="date" name="date" id="date" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="notes" class="form-label">Notes (optional)</label>
+            <textarea name="notes" id="notes" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Book Service</button>
+        <a href="{{ url_for('services') }}" class="btn btn-secondary">Back to Services</a>
+    </form>
+</div>
+{% endblock %}

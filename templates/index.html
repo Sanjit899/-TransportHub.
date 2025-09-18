@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h2>Find vehicles, parts & services</h2>
+    <form method="get" action="{{ url_for('listings') }}" class="d-flex mb-3">
+      <input class="form-control me-2" type="search" placeholder="Search (e.g. Honda, truck, tire)" name="q">
+      <button class="btn btn-outline-primary" type="submit">Search</button>
+    </form>
+    <h4>Featured listings</h4>
+    <div class="row">
+      {% for l in featured %}
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <img src="{{ url_for('static', filename='images/' + (l.image if l.image else 'vehicle-placeholder.svg')) }}" class="card-img-top" style="height:200px;object-fit:cover;">
+          <div class="card-body">
+            <h5 class="card-title">{{ l.title }}</h5>
+            <p class="card-text">{{ l.price }} • {{ l.type }}</p>
+            <a href="{{ url_for('listing_detail', lid=l._id|string) }}" class="btn btn-primary">View</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <h5>Your quick links</h5>
+    <ul class="list-group">
+      <li class="list-group-item"><a href="{{ url_for('add_listing') }}">Sell your vehicle</a></li>
+      <li class="list-group-item"><a href="{{ url_for('add_part') }}">Sell parts</a></li>
+      <li class="list-group-item"><a href="{{ url_for('services') }}">Book a service</a></li>
+      <li class="list-group-item"><a href="{{ url_for('faq') }}">FAQ</a></li>
+      <li class="list-group-item"><a href="{{ url_for('admin') }}">Admin Dashboard</a></li> <!-- ✅ Added Admin link -->
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <div class="row">
+    <!-- Users -->
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Users</h5>
+          <p class="display-6">{{ counts.users }}</p>
+          <a href="{{ url_for('users') }}" class="btn btn-sm btn-outline-primary">Manage</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listings -->
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Listings</h5>
+          <p class="display-6">{{ counts.listings }}</p>
+          <a href="{{ url_for('listings') }}" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Parts -->
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Parts</h5>
+          <p class="display-6">{{ counts.parts }}</p>
+          <a href="{{ url_for('parts') }}" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Services</h5>
+          <p class="display-6">{{ counts.services }}</p>
+          <a href="{{ url_for('services') }}" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="my-4">
+
+  <h4>Quick Actions</h4>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('add_listing') }}" class="btn btn-success">Add Listing</a>
+    <a href="{{ url_for('add_part') }}" class="btn btn-success">Add Part</a>
+    <a href="{{ url_for('services') }}" class="btn btn-success">Manage Services</a>
+  </div>
+</div>
+{% endblock %}

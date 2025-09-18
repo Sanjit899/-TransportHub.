@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Vehicles{% endblock %}
+{% block content %}
+<h3>Vehicles</h3>
+<div class="mb-3"><a class="btn btn-primary" href="{{ url_for('add_listing') }}">Add Listing</a></div>
+<div class="row">
+{% for l in listings %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <img src="{{ url_for('static', filename='images/' + (l.image if l.image else 'vehicle-placeholder.svg')) }}" class="card-img-top" style="height:160px;object-fit:cover;">
+      <div class="card-body">
+        <h5>{{ l.title }}</h5>
+        <p>{{ l.price }}</p>
+        <a href="{{ url_for('listing_detail', lid=l._id|string) }}" class="btn btn-outline-primary">View</a>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

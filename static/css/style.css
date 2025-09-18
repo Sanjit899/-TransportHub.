@@ -1,0 +1,179 @@
+/* ================================
+   Light Theme (Default)
+================================ */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 600;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+  transition: background 0.3s;
+}
+
+.navbar-brand, 
+.nav-link, 
+.navbar-text {
+  color: #fff !important;
+}
+
+.nav-link:hover {
+  color: #d1e7ff !important;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out, background 0.3s, color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+/* Tables */
+.table {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+.table th {
+  background-color: #0d6efd;
+  color: #fff;
+  text-align: center;
+}
+
+.table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* Forms */
+input.form-control, 
+select.form-control, 
+textarea.form-control {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+}
+
+input.form-control:focus, 
+select.form-control:focus, 
+textarea.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Footer */
+footer {
+  background-color: #0d6efd;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+  margin-top: 40px;
+  transition: background 0.3s, color 0.3s;
+}
+
+footer a {
+  color: #d1e7ff;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* ================================
+   Dark Mode Styles
+================================ */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode h4, 
+body.dark-mode h5 {
+  color: #f1f1f1;
+}
+
+body.dark-mode .navbar {
+  background: linear-gradient(90deg, #212529, #343a40);
+}
+
+body.dark-mode .nav-link:hover {
+  color: #0d6efd !important;
+}
+
+body.dark-mode .card {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .table {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .table th {
+  background-color: #343a40;
+  color: #f1f1f1;
+}
+
+body.dark-mode .table td {
+  color: #e0e0e0;
+}
+
+body.dark-mode input.form-control, 
+body.dark-mode select.form-control, 
+body.dark-mode textarea.form-control {
+  background-color: #2a2a2a;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+body.dark-mode input.form-control:focus, 
+body.dark-mode select.form-control:focus, 
+body.dark-mode textarea.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+body.dark-mode footer {
+  background-color: #212529;
+  color: #e0e0e0;
+}
+
+body.dark-mode footer a {
+  color: #0d6efd;
+}

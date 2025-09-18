@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Your Cart</h2>
+
+    {% if not cart %}
+        <p>Cart placeholder - add items via part page</p>
+        <h4>Total Amount: $0.00</h4>
+        <div class="d-flex gap-2 mb-3">
+            <a href="{{ url_for('checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+        </div>
+    {% else %}
+    <form id="cartForm" method="post" action="{{ url_for('update_cart') }}">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Part</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set grand_total = 0.0 %}
+                {% for pid, item in cart.items() %}
+                    {% set price = item['price']|float %}
+                    {% set quantity = item['quantity']|int %}
+                    {% set total = price * quantity %}
+                    {% set grand_total = grand_total + total %}
+                    <tr data-pid="{{ pid }}">
+                        <td>{{ item['title'] }}</td>
+                        <td>${{ '%.2f'|format(price) }}</td>
+                        <td>
+                            <input type="number" name="quantities[{{ pid }}]" value="{{ quantity }}" min="1" class="form-control quantity-input" style="width:80px;">
+                        </td>
+                        <td class="item-total">${{ '%.2f'|format(total) }}</td>
+                        <td>
+                            <a href="{{ url_for('remove_from_cart', pid=pid) }}" class="btn btn-danger btn-sm remove-item">Remove</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="d-flex gap-2 mb-3">
+            <button type="submit" class="btn btn-success">Update Cart</button>
+            <a href="{{ url_for('checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+            <a href="{{ url_for('clear_cart') }}" class="btn btn-warning">Clear Cart</a>
+        </div>
+
+        <h4>Total Amount: $<span id="grandTotal">{{ '%.2f'|format(grand_total) }}</span></h4>
+    </form>
+
+    <script>
+    // Instant quantity update without reload
+    const quantityInputs = document.querySelectorAll('.quantity-input');
+    const grandTotalElem = document.getElementById('grandTotal');
+
+    quantityInputs.forEach(input => {
+        input.addEventListener('input', () => {
+            let row = input.closest('tr');
+            let price = parseFloat(row.querySelector('td:nth-child(2)').innerText.replace('$',''));
+            let quantity = parseInt(input.value) || 1;
+            row.querySelector('.item-total').innerText = '$' + (price * quantity).toFixed(2);
+
+            // Recalculate grand total
+            let total = 0;
+            document.querySelectorAll('.item-total').forEach(td => {
+                total += parseFloat(td.innerText.replace('$',''));
+            });
+            grandTotalElem.innerText = total.toFixed(2);
+        });
+    });
+    </script>
+    {% endif %}
+</div>
+{% endblock %}

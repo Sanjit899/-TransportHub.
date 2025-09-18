@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Privacy Policy</h2>
+    <p class="text-muted">Your privacy is important to us. This policy explains how we collect, use, and protect your information.</p>
+
+    <h4>1. Information We Collect</h4>
+    <p>We may collect personal details such as your name, email address, contact number, and payment information when you use our services.</p>
+
+    <h4>2. How We Use Your Information</h4>
+    <p>Your data is used to process orders, improve our services, provide customer support, and send important updates related to your account.</p>
+
+    <h4>3. Data Security</h4>
+    <p>We implement strong security measures to safeguard your data. However, no system is completely secure, and we cannot guarantee 100% protection.</p>
+
+    <h4>4. Sharing of Information</h4>
+    <p>We do not sell your personal data. Information may only be shared with trusted partners and service providers necessary to operate our platform.</p>
+
+    <h4>5. Cookies & Tracking</h4>
+    <p>We use cookies to enhance your browsing experience, remember preferences, and analyze site usage.</p>
+
+    <h4>6. Your Rights</h4>
+    <p>You have the right to access, update, or delete your personal information. Please contact us to exercise these rights.</p>
+
+    <h4>7. Changes to Privacy Policy</h4>
+    <p>We may update this policy from time to time. Any updates will be posted here with a revised date.</p>
+
+    <h4>8. Contact Us</h4>
+    <p>If you have any questions about this Privacy Policy, please <a href="{{ url_for('contact') }}">contact us</a>.</p>
+
+    <hr>
+    <p class="text-muted small">Last updated: {{ now.strftime("%d %B %Y") if now else "2025" }}</p>
+</div>
+{% endblock %}
